@@ -1,0 +1,162 @@
+:root{
+  --bg:#0f1220;
+  --card:#191d33;
+  --text:#eef1ff;
+  --sub:#9aa3c7;
+  --accent:#5eead4;
+  --accent2:#818cf8;
+  --danger:#f87171;
+  --track:#2a2f4d;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(1200px 600px at 50% -10%, #232847, var(--bg));
+  color:var(--text);
+  font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;
+  padding:24px;
+}
+
+.app{
+  width:min(420px,100%);
+  background:var(--card);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:24px;
+  padding:28px 24px 24px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+  text-align:center;
+}
+
+h1{
+  margin:0 0 20px;
+  font-size:18px;
+  letter-spacing:.14em;
+  color:var(--sub);
+  font-weight:600;
+}
+
+/* ===== 円形ダイヤル ===== */
+.dial{
+  position:relative;
+  width:260px;
+  height:260px;
+  margin:0 auto;
+}
+.dial svg{ transform:rotate(-90deg); }
+
+.track{ stroke:var(--track); }
+
+.bar{
+  stroke:url(#grad);
+  stroke-linecap:round;
+  transition:stroke-dashoffset .2s linear;
+}
+
+.readout{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+
+#display{
+  font-size:46px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.02em;
+}
+
+#status{
+  font-size:12px;
+  color:var(--sub);
+  letter-spacing:.18em;
+}
+
+/* 終了時の点滅 */
+.app.done #display{
+  color:var(--danger);
+  animation:blink .8s ease-in-out infinite;
+}
+@keyframes blink{ 50%{ opacity:.25; } }
+
+/* ===== 時間入力 ===== */
+.inputs{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin:22px 0 14px;
+}
+.inputs input{
+  width:72px;
+  padding:10px;
+  font-size:20px;
+  text-align:center;
+  color:var(--text);
+  background:#12162a;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;
+  font-variant-numeric:tabular-nums;
+}
+.inputs input:focus{ outline:2px solid var(--accent2); }
+.inputs span{ color:var(--sub); font-size:20px; }
+
+/* ===== プリセット ===== */
+.presets{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.presets button{
+  padding:7px 14px;
+  font-size:13px;
+  color:var(--sub);
+  background:transparent;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;
+  cursor:pointer;
+  transition:.15s;
+}
+.presets button:hover{
+  color:var(--text);
+  border-color:var(--accent);
+}
+
+/* ===== 操作ボタン ===== */
+.controls{ display:flex; gap:10px; }
+.controls button{
+  flex:1;
+  padding:14px 0;
+  font-size:15px;
+  font-weight:600;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  transition:.15s transform,.15s opacity;
+}
+.controls button:active{ transform:scale(.97); }
+
+#startBtn{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#0b0e1c;
+}
+#resetBtn{
+  background:#252a45;
+  color:var(--text);
+}
+
+button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
